@@ -318,6 +318,8 @@
         },
         // 店内テーブルガイド（同リポジトリ内）
         tableGuide: "./guide.html",
+        // グランドメニュー遷移先（食べログ公式ページ）
+        grandMenuUrl: "https://tabelog.com/kanagawa/A1401/A140104/14102836/party/",
         // SNS・外部メディアリンク（本番確定URL）
         sns: {
           instagram: "https://www.instagram.com/yakinikutouma/",
@@ -735,7 +737,7 @@
         <div class="space-y-3">
           <div class="px-1">
             <span class="text-[10px] tracking-[0.2em] text-gold uppercase">SIGNATURE</span>
-            <h3 class="font-mincho text-base font-bold text-washi" data-i18n="sigHeading">當麻名物・生刺し</h3>
+            <h3 class="font-mincho text-base font-bold text-washi" data-i18n="sigHeading">當麻名物</h3>
           </div>
 
           <!-- 1. 當麻の神髄（assets/shinzui.jpg） -->
@@ -751,7 +753,7 @@
                 <span class="font-bold text-gold text-sm shrink-0">¥2,800 <span class="text-[10px] font-normal text-kinari/70">(税込 ¥3,080)</span></span>
               </div>
               <p class="text-xs text-kinari/85 leading-relaxed" data-i18n="itemShinzuiDesc">
-                厳選赤身肉の旨味を秘伝のタレと卵黄で味わう焼すきスタイル。至高の一品。（フル 4枚 80〜92g）
+                厳選赤身肉の旨味を秘伝のタレと卵黄で味わう焼すきスタイル。至高の一品。（フル 4枚）
               </p>
               <p class="text-[11px] text-gold/95 font-medium" data-i18n="itemShinzuiHalf">
                 ※ハーフ展開あり：2枚 ¥1,680 (税込 ¥1,848)
@@ -772,7 +774,7 @@
                 <span class="font-bold text-gold text-sm shrink-0">¥2,000 <span class="text-[10px] font-normal text-kinari/70">(税込 ¥2,200)</span></span>
               </div>
               <p class="text-xs text-kinari/85 leading-relaxed" data-i18n="itemKaikouDesc">
-                極上ザブトンを1.5mmに極薄スライス。口に入れた瞬間に解ける関内・横浜の歴史をイメージした逸品。（1枚 40〜50g）
+                極上ザブトンを1.5mmに極薄スライス。口に入れた瞬間に解ける関内・横浜の歴史をイメージした逸品。（1枚）
               </p>
             </div>
           </article>
@@ -786,11 +788,11 @@
             </div>
             <div class="p-4 space-y-1.5">
               <div class="flex items-baseline justify-between gap-2">
-                <h4 class="font-mincho text-base font-bold text-washi" data-i18n="itemYukhoe">神戸ビーフ 生ユッケ（50g）</h4>
+                <h4 class="font-mincho text-base font-bold text-washi" data-i18n="itemYukhoe">神戸ビーフ 生ユッケ</h4>
                 <span class="font-bold text-gold text-sm shrink-0">¥2,400 <span class="text-[10px] font-normal text-kinari/70">(税込 ¥2,640)</span></span>
               </div>
               <p class="text-xs text-kinari/85 leading-relaxed" data-i18n="itemYukhoeDesc">
-                川岸牧場直送の新鮮な神戸ビーフを使用した安心・安全な特選生ユッケ。濃厚な肉の甘みが広がります。
+                川岸牧場直送の新鮮な神戸ビーフを使用した安心・安全な特選生ユッケ。濃厚な肉の甘みが広がります。（1人前）
               </p>
             </div>
           </article>
@@ -849,14 +851,14 @@
           </div>
         </div>
 
-        <!-- 部位図鑑＆全グランドメニュー（guide.html）への誘導ボタン -->
-        <a id="link-guide" href="./guide.html"
+        <!-- グランドメニューへの誘導ボタン（食べログ公式ページ） -->
+        <a id="link-guide" href="https://tabelog.com/kanagawa/A1401/A140104/14102836/party/" target="_blank" rel="noopener noreferrer"
            class="w-full py-3.5 px-4 rounded-xl bg-sumi hover:bg-white/5 border gold-border flex items-center justify-between text-xs sm:text-sm font-medium text-gold transition-colors">
           <span class="flex items-center gap-2">
             <span>📖</span>
-            <span data-i18n="btnTableGuide">部位図鑑＆全グランドメニュー・焼き方ガイドを見る</span>
+            <span data-i18n="btnTableGuide">グランドメニューはこちら</span>
           </span>
-          <span>→</span>
+          <span>↗</span>
         </a>
       </div>
     </section>
@@ -1152,17 +1154,17 @@
         meshiS: "＊ 小（お茶碗軽め）",
         meshiM: "＊ 中（しっかり一杯）",
         meshiL: "＊ 大（飯 大盛）",
-        sigHeading: "當麻名物・生刺し",
+        sigHeading: "當麻名物",
         tagMeibutsu: "名物看板",
         itemShinzui: "當麻の神髄",
-        itemShinzuiDesc: "厳選赤身肉の旨味を秘伝のタレと卵黄で味わう焼すきスタイル。至高の一品。（フル 4枚 80〜92g）",
+        itemShinzuiDesc: "厳選赤身肉の旨味を秘伝のタレと卵黄で味わう焼すきスタイル。至高の一品。（フル 4枚）",
         itemShinzuiHalf: "※ハーフ展開あり：2枚 ¥1,680 (税込 ¥1,848)",
         tagLimited: "数量限定",
         itemKaikou: "開港の調べ",
-        itemKaikouDesc: "極上ザブトンを1.5mmに極薄スライス。口に入れた瞬間に解ける関内・横浜の歴史をイメージした逸品。（1枚 40〜50g）",
+        itemKaikouDesc: "極上ザブトンを1.5mmに極薄スライス。口に入れた瞬間に解ける関内・横浜の歴史をイメージした逸品。（1枚）",
         tagYukhoe: "極上逸品",
-        itemYukhoe: "神戸ビーフ 生ユッケ（50g）",
-        itemYukhoeDesc: "川岸牧場直送の新鮮な神戸ビーフを使用した安心・安全な特選生ユッケ。濃厚な肉の甘みが広がります。",
+        itemYukhoe: "神戸ビーフ 生ユッケ",
+        itemYukhoeDesc: "川岸牧場直送の新鮮な神戸ビーフを使用した安心・安全な特選生ユッケ。濃厚な肉の甘みが広がります。（1人前）",
         alaHeading: "川岸牧場 神戸ビーフ アラカルト",
         alaJoRoast: "神戸ビーフ 上ロース",
         alaJoRoastDesc: "肩ロースの最上部位。見事なサシと柔らかさ。フル4枚 / ハーフ2枚 ¥1,920 (税込 ¥2,112)",
@@ -1173,7 +1175,7 @@
         alaKalbi: "神戸ビーフ カルビ",
         alaKalbiDesc: "ジューシーで香ばしい定番カルビ。（フル4枚）",
         halfNote: "※ハーフサイズは少人数のお客様や多様な部位の食べ比べに最適です。",
-        btnTableGuide: "部位図鑑＆全グランドメニュー・焼き方ガイドを見る",
+        btnTableGuide: "グランドメニューはこちら",
         roomHeading: "客席タイプ・喫煙・ペット同伴のご案内",
         roomSub: "すべてのお客様に快適にお過ごしいただくため、お部屋と時間帯ごとにルールを分けて運用しております。",
         thRoom: "客席（全10室）",
@@ -1302,7 +1304,7 @@
         meshiS: "* Small Bowl",
         meshiM: "* Medium Bowl",
         meshiL: "* Large Bowl",
-        sigHeading: "Signatures & Raw Specialties",
+        sigHeading: "Signature Specialties",
         tagMeibutsu: "SIGNATURE",
         itemShinzui: "Touma no Shinzui (Sukiyaki Style)",
         itemShinzuiDesc: "Seared lean Kobe Beef dipped in secret tare sauce and rich egg yolk. (Full 4 pcs: ¥3,080 tax incl.)",
@@ -1311,8 +1313,8 @@
         itemKaikou: "Kaikou no Shirabe (1.5mm Zabuton)",
         itemKaikouDesc: "Ultra-thin 1.5mm chuck flap slice that melts instantly on the palate. (1 pc: ¥2,200 tax incl.)",
         tagYukhoe: "SPECIALTY",
-        itemYukhoe: "Kobe Beef Raw Yukhoe (50g)",
-        itemYukhoeDesc: "Certified safe raw Kobe Beef tartare shipped fresh from Kawagishi Farm. (¥2,640 tax incl.)",
+        itemYukhoe: "Kobe Beef Raw Yukhoe",
+        itemYukhoeDesc: "Certified safe raw Kobe Beef tartare shipped fresh from Kawagishi Farm. (1 serving: ¥2,640 tax incl.)",
         alaHeading: "Kawagishi Farm Kobe Beef A La Carte",
         alaJoRoast: "Kobe Beef Prime Loin (Jo-Roast)",
         alaJoRoastDesc: "Finest chuck eye roll with exquisite marbling. Full 4 pcs ¥3,520 / Half 2 pcs ¥2,112 (tax incl.)",
@@ -1323,7 +1325,7 @@
         alaKalbi: "Kobe Beef Kalbi",
         alaKalbiDesc: "Juicy classic short rib. Full 4 pcs ¥2,178 (tax incl.)",
         halfNote: "*Half portions are ideal for solo diners or sampling multiple cuts.",
-        btnTableGuide: "Explore Beef Cuts Dictionary & Grilling Guide",
+        btnTableGuide: "View Grand Menu",
         roomHeading: "Private Rooms, Smoking & Pet Policy",
         roomSub: "We separate smoking and pet policies strictly by room type and dining hours for every guest's comfort.",
         thRoom: "Room Type (10 Rooms)",
@@ -1452,7 +1454,7 @@
         meshiS: "＊ 小碗（輕量）",
         meshiM: "＊ 中碗（標準）",
         meshiL: "＊ 大碗（增量）",
-        sigHeading: "當麻招牌・生食逸品",
+        sigHeading: "當麻招牌名物",
         tagMeibutsu: "鎮店招牌",
         itemShinzui: "當麻之神髓",
         itemShinzuiDesc: "嚴選赤身肉搭配秘傳醬汁與濃郁蛋黃的燒壽喜吃法。（全份4片 含稅 ¥3,080）",
@@ -1461,8 +1463,8 @@
         itemKaikou: "開港之調",
         itemKaikouDesc: "極上翼板肉1.5mm極薄切片，入口即化。（1片 含稅 ¥2,200）",
         tagYukhoe: "極上逸品",
-        itemYukhoe: "神戶牛生拌牛肉（50g）",
-        itemYukhoeDesc: "川岸牧場直送新鮮神戶牛，安全認證特選生食料理。（含稅 ¥2,640）",
+        itemYukhoe: "神戶牛生拌牛肉",
+        itemYukhoeDesc: "川岸牧場直送新鮮神戶牛，安全認證特選生食料理。（1人份 含稅 ¥2,640）",
         alaHeading: "川岸牧場 神戶牛單點",
         alaJoRoast: "神戶牛 上等里肌",
         alaJoRoastDesc: "肩里肌最頂級部位，油花細膩柔嫩。全份4片 含稅 ¥3,520 / 半份2片 含稅 ¥2,112",
@@ -1473,7 +1475,7 @@
         alaKalbi: "神戶牛 牛五花",
         alaKalbiDesc: "多汁香氣十足的經典牛五花。（全份4片 含稅 ¥2,178）",
         halfNote: "※半份尺寸適合少量用餐或想品嚐多種部位的貴賓。",
-        btnTableGuide: "查看牛肉部位圖鑑＆全菜單燒烤指南",
+        btnTableGuide: "查看完整菜單",
         roomHeading: "包廂類型・吸菸及寵物同行規定",
         roomSub: "為確保每位貴賓皆能舒適享用餐點，本店依包廂類型與時段嚴格區分吸菸與寵物規定。",
         thRoom: "包廂類型（共10室）",
@@ -1602,17 +1604,17 @@
         meshiS: "＊ 소 (가벼운 한 공기)",
         meshiM: "＊ 중 (든든한 한 그릇)",
         meshiL: "＊ 대 (곱빼기)",
-        sigHeading: "토우마 시그니처·생식 요리",
+        sigHeading: "토마 대표 메뉴",
         tagMeibutsu: "대표메뉴",
-        itemShinzui: "토우마의 진수 (야키스키 스타일)",
+        itemShinzui: "토마의 진수 (야키스키 스타일)",
         itemShinzuiDesc: "엄선된 살코기를 비법 타레 소스와 노른자에 찍어 먹는 일품 요리. (풀 4점 세금포함 ¥3,080)",
         itemShinzuiHalf: "※하프 사이즈(2점) 가능: ¥1,680 (세금포함 ¥1,848)",
         tagLimited: "수량한정",
         itemKaikou: "개항의 선율 (1.5mm 살치살)",
         itemKaikouDesc: "최상급 살치살을 1.5mm 극박 슬라이스하여 입안에서 녹아내리는 일품. (1점 세금포함 ¥2,200)",
         tagYukhoe: "특선일품",
-        itemYukhoe: "고베규 생육회 (50g)",
-        itemYukhoeDesc: "카와기시 목장 직송 신선한 고베규를 사용한 안전 인증 특선 육회. (세금포함 ¥2,640)",
+        itemYukhoe: "고베규 생육회",
+        itemYukhoeDesc: "카와기시 목장 직송 신선한 고베규를 사용한 안전 인증 특선 육회. (1인분 세금포함 ¥2,640)",
         alaHeading: "카와기시 목장 고베규 단품",
         alaJoRoast: "고베규 상등심 (조로스)",
         alaJoRoastDesc: "윗등심 최상급 부위. 풀 4점 세금포함 ¥3,520 / 하프 2점 세금포함 ¥2,112",
@@ -1623,7 +1625,7 @@
         alaKalbi: "고베규 갈비 (카르비)",
         alaKalbiDesc: "육즙 가득하고 고소한 정통 갈비. (풀 4점 세금포함 ¥2,178)",
         halfNote: "※하프 사이즈는 소인원 고객님이나 다양한 부위를 맛보실 때 적합합니다.",
-        btnTableGuide: "소고기 부위 도감 & 전체 메뉴·굽는 법 가이드 보기",
+        btnTableGuide: "그랜드 메뉴 보기",
         roomHeading: "객실 타입·흡연 및 반려동물 동반 안내",
         roomSub: "모든 고객님의 쾌적한 식사를 위해 객실 타입과 시간대별로 흡연 및 반려동물 규정을 엄격히 구분하고 있습니다.",
         thRoom: "객실 (총 10실)",
@@ -1683,7 +1685,7 @@
       document.getElementById('link-phone').href = SITE_CONFIG.phoneHref;
       document.getElementById('bottom-phone').href = SITE_CONFIG.phoneHref;
       document.getElementById('link-map').href = SITE_CONFIG.googleMapsUrl;
-      document.getElementById('link-guide').href = SITE_CONFIG.urls.tableGuide;
+      document.getElementById('link-guide').href = SITE_CONFIG.urls.grandMenuUrl;
       document.getElementById('sns-ig').href = SITE_CONFIG.urls.sns.instagram;
       document.getElementById('sns-line').href = SITE_CONFIG.urls.sns.line;
       document.getElementById('sns-fb').href = SITE_CONFIG.urls.sns.facebook;
