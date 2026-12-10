@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>神戸牛焼肉 當麻（関内）｜全席個室・川岸牧場神戸ビーフ｜KOBE BEEF YAKINIKU TOUMA</title>
-  <meta name="description" content="横浜・関内駅徒歩圏内。兵庫県川岸牧場より限定仕入れする最高峰神戸ビーフを、全席完全個室・半個室＆無煙ガスロースターで堪能。ディナーはペット同伴可能な完全個室、喫煙可の掘りごたつ個室も完備。ランチはミシュラン一つ星シェフ直伝の特製台湾ラーメン（赤・白）をご提供。" />
+  <meta name="description" content="横浜・関内駅徒歩圏内。兵庫県川岸牧場より限定仕入れする最高峰神戸ビーフを、全席完全個室・半個室＆無煙ガスロースターで堪能。ディナーはペット同伴可能な完全個室、喫煙可の掘りごたつ個室も完備。ランチはミシュラン一つ星シェフ直伝の特製台湾ラーメン（赤・白）ほか各種ランチをご提供。" />
   <link rel="canonical" href="https://materu-o.github.io/kobebeef-yakiniku-touma/" />
 
   <!-- Open Graph / SNS -->
@@ -82,6 +82,10 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* ロゴ視認性向上用ドロップシャドウ */
+    .logo-shadow {
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.85));
+    }
   </style>
 
   <!-- SEO & AI検索 (GEO/LLMO) 対策用 構造化データ JSON-LD -->
@@ -100,7 +104,7 @@
           "神戶牛燒肉 當麻",
           "고베규 야키니쿠 토우마"
         ],
-        "description": "横浜・関内にある全席完全個室・半個室の高級神戸牛焼肉店。兵庫県川岸牧場より限定仕入れする純血但馬牛の神戸ビーフを、煙や匂いのつきにくい無煙ガスロースターでご提供。ディナー時はペット同伴可能なテーブル完全個室、紙巻・加熱式たばこ喫煙可能な掘りごたつ個室も完備。月・水・金のランチではミシュラン一つ星シェフ直伝の特製台湾ラーメン（赤・白）を提供。",
+        "description": "横浜・関内にある全席完全個室・半個室の高級神戸牛焼肉店。兵庫県川岸牧場より限定仕入れする純血但馬牛の神戸ビーフを、煙や匂いのつきにくい無煙ガスロースターでご提供。ディナー時はペット同伴可能なテーブル完全個室、紙巻・加熱式たばこ喫煙可能な掘りごたつ個室も完備。月・水・金のランチではミシュラン一つ星シェフ直伝の特製台湾ラーメン（赤・白）ほか各種ランチメニューを提供。",
         "url": "https://materu-o.github.io/kobebeef-yakiniku-touma/",
         "sameAs": [
           "https://www.instagram.com/yakinikutouma/",
@@ -294,7 +298,7 @@
 <body class="antialiased selection:bg-gold selection:text-obsidian pb-24">
 
   <!-- =====================================================================
-       設定エリア（SITE_CONFIG）：全10枚のローカル実写真＆URLを一元管理
+       設定エリア（SITE_CONFIG）：全実写真・公式ロゴ＆URLを一元管理
        ===================================================================== -->
   <script>
     const SITE_CONFIG = {
@@ -329,8 +333,10 @@
           tabelogTop: "https://tabelog.com/kanagawa/A1401/A140104/14102836/"
         }
       },
-      // ローカル assets/ フォルダ内の実写真10枚マッピング
+      // ローカル assets/ フォルダ内の公式ロゴ＆実写真マッピング
       images: {
+        logoWhite: "assets/yakiniku_touma_logo_yoko_white.png",
+        annivBirthday: "assets/anniv-birthday.jpg",
         hero: "assets/hero.jpg",
         entrance: "assets/entrance.jpg",
         roomPrivate: "assets/room-private.jpg",
@@ -361,24 +367,39 @@
       </svg>`;
       imgEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
+
+    // ロゴ画像未配置時のみテキストへ安全にフォールバックするハンドラ
+    function handleLogoFallback(imgEl, fallbackId) {
+      imgEl.style.display = 'none';
+      const fallbackEl = document.getElementById(fallbackId);
+      if (fallbackEl) {
+        fallbackEl.classList.remove('hidden');
+      }
+    }
   </script>
 
   <!-- ==================== 1. STICKY HEADER & 4-LANGUAGE BAR ==================== -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/90 border-b gold-border">
-    <div class="max-w-lg mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
-      <!-- ブランドミニロゴ -->
-      <a href="#" class="flex items-center gap-2.5 group">
-        <div class="w-8 h-8 rounded-full border border-gold/60 flex items-center justify-center bg-sumi text-gold font-mincho text-sm font-bold tracking-tighter">
-          當麻
-        </div>
-        <div class="leading-tight">
-          <span class="block font-mincho text-sm font-semibold tracking-wider text-washi">神戸牛焼肉 當麻</span>
-          <span class="block text-[9px] tracking-[0.18em] text-gold uppercase">Kannai, Yokohama</span>
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/92 border-b gold-border">
+    <div class="max-w-lg mx-auto px-4 py-2 flex items-center justify-between gap-2">
+      <!-- ブランド公式ロゴ（ヘッダー左上） -->
+      <a href="#" class="flex items-center group py-0.5" aria-label="神戸牛焼肉 當麻 トップへ">
+        <img src="assets/yakiniku_touma_logo_yoko_white.png"
+             alt="神戸牛焼肉 當麻"
+             class="h-9 sm:h-10 w-auto object-contain"
+             onerror="handleLogoFallback(this, 'header-logo-fallback')" />
+        <div id="header-logo-fallback" class="hidden flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full border border-gold/60 flex items-center justify-center bg-sumi text-gold font-mincho text-sm font-bold tracking-tighter">
+            當麻
+          </div>
+          <div class="leading-tight">
+            <span class="block font-mincho text-sm font-semibold tracking-wider text-washi">神戸牛焼肉 當麻</span>
+            <span class="block text-[9px] tracking-[0.18em] text-gold uppercase">Kannai, Yokohama</span>
+          </div>
         </div>
       </a>
 
       <!-- 4言語瞬時切替ピル (JP / EN / 繁 / 韓) -->
-      <div class="flex items-center bg-sumi border gold-border rounded-full p-0.5 text-[11px] font-medium" role="group" aria-label="Language Switcher">
+      <div class="flex items-center bg-sumi border gold-border rounded-full p-0.5 text-[11px] font-medium shrink-0" role="group" aria-label="Language Switcher">
         <button onclick="setLanguage('ja')" id="btn-lang-ja" class="lang-btn px-2.5 py-1 rounded-full transition-all">JP</button>
         <button onclick="setLanguage('en')" id="btn-lang-en" class="lang-btn px-2.5 py-1 rounded-full transition-all">EN</button>
         <button onclick="setLanguage('zh')" id="btn-lang-zh" class="lang-btn px-2.5 py-1 rounded-full transition-all">繁</button>
@@ -392,14 +413,14 @@
     <!-- ==================== 2. HERO & LINKTREE PRIMARY CTAs ==================== -->
     <section id="reserve" class="relative rounded-2xl overflow-hidden card-washi">
       <!-- 背景ヒーロービジュアル：assets/hero.jpg -->
-      <div class="relative h-60 sm:h-68 w-full overflow-hidden img-fallback-bg">
+      <div class="relative h-68 sm:h-76 w-full overflow-hidden img-fallback-bg">
         <img id="img-hero" src="assets/hero.jpg" alt="神戸牛焼肉 當麻 エントランス"
              class="w-full h-full object-cover object-center transition-transform duration-700"
              onerror="handleImageFallback(this, 'ENTRANCE &amp; PRIVATE DINING')" />
-        <div class="absolute inset-0 bg-gradient-to-t from-[#111115] via-[#111115]/50 to-black/25"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#111115] via-[#111115]/55 to-black/35"></div>
 
         <!-- バッジ群 -->
-        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5 z-10">
           <span class="px-2.5 py-1 rounded-full text-[10px] font-medium bg-obsidian/85 text-gold border border-gold/40 backdrop-blur-sm" data-i18n="badgePrivate">
             全席完全個室・半個室
           </span>
@@ -408,13 +429,18 @@
           </span>
         </div>
 
-        <!-- 店名タイトルオーバーレイ -->
-        <div class="absolute bottom-3 left-4 right-4">
-          <p class="text-[10px] tracking-[0.25em] text-gold uppercase mb-1">HYOGO TAJIMA BEEF — KAWAGISHI FARM</p>
-          <h1 class="font-mincho text-2xl sm:text-3xl font-bold tracking-wider text-washi leading-snug" data-i18n="heroTitle">
+        <!-- メインビジュアル中央〜下部の店舗ロゴ配置 -->
+        <div class="absolute inset-x-4 bottom-3.5 flex flex-col items-center text-center">
+          <p class="text-[9px] tracking-[0.25em] text-gold uppercase mb-1.5 drop-shadow">HYOGO TAJIMA BEEF — KAWAGISHI FARM</p>
+          <h1 class="sr-only" data-i18n="heroTitle">神戸牛焼肉 當麻</h1>
+          <img src="assets/yakiniku_touma_logo_yoko_white.png"
+               alt="神戸牛焼肉 當麻"
+               class="h-16 sm:h-20 w-auto max-w-[85%] object-contain logo-shadow my-0.5"
+               onerror="handleLogoFallback(this, 'hero-logo-fallback')" />
+          <p id="hero-logo-fallback" class="hidden font-mincho text-2xl sm:text-3xl font-bold tracking-wider text-washi leading-snug">
             神戸牛焼肉 當麻
-          </h1>
-          <p class="text-xs text-kinari/90 mt-1" data-i18n="heroSubtitle">
+          </p>
+          <p class="text-xs text-kinari/95 mt-2 leading-relaxed max-w-md drop-shadow" data-i18n="heroSubtitle">
             兵庫県「川岸牧場」限定仕入れの最高峰神戸ビーフを、プライベート個室で。
           </p>
         </div>
@@ -467,11 +493,11 @@
       </div>
     </section>
 
-    <!-- ==================== 3. BRAND PHILOSOPHY & 6-PHOTO SWIPE GALLERY ==================== -->
+    <!-- ==================== 3. BRAND PHILOSOPHY & SCENE GALLERY ==================== -->
     <section class="space-y-3">
       <div class="card-washi rounded-2xl p-5">
         <div class="flex items-center gap-2 text-gold text-[11px] tracking-[0.2em] uppercase mb-1.5">
-          <span>PHILOSOPHY &amp; GALLERY</span>
+          <span>PHILOSOPHY &amp; SCENES</span>
           <span class="h-px flex-1 bg-gold/30"></span>
         </div>
         <h2 class="font-mincho text-lg font-bold text-washi mb-2" data-i18n="philTitle">
@@ -481,81 +507,99 @@
           神戸ビーフの最高峰と名高い兵庫県「川岸牧場」より厳選仕入れ。一貫した品質管理と極上の脂質・旨味を誇る純血但馬牛を、料理長が部位ごとの魅力を最大限に引き出すカットでご提供。煙や匂いがつきにくい無煙ガスロースター完備のため、大切なご接待やデートでも快適にお過ごしいただけます。
         </p>
 
-        <!-- 横スワイプ・ギャラリー（6枚の実写真） -->
+        <!-- 横スワイプ・ギャラリー（利用シーン別キャプション強化版） -->
         <div class="mt-4 flex gap-3 overflow-x-auto no-scrollbar snap-x pb-1">
-          <!-- Slide 1: 神戸ビーフ (kobebeef-main.jpg) -->
+          <!-- Slide 1: テーブル完全個室（接待・ビジネス会食） -->
           <div class="snap-start shrink-0 w-64 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
-            <div class="h-36 w-full img-fallback-bg">
-              <img src="assets/kobebeef-main.jpg" alt="川岸牧場 神戸ビーフ" class="w-full h-full object-cover"
-                   onerror="handleImageFallback(this, 'KAWAGISHI FARM KOBE BEEF')" />
-            </div>
-            <div class="p-3">
-              <p class="text-xs font-bold text-gold" data-i18n="gal1Title">川岸牧場 厳選神戸ビーフ</p>
-              <p class="text-[11px] text-kinari/75 mt-0.5" data-i18n="gal1Desc">極上のサシと深い赤身の旨味を無煙ロースターで</p>
-            </div>
-          </div>
-
-          <!-- Slide 2: テーブル完全個室 (room-private.jpg) -->
-          <div class="snap-start shrink-0 w-64 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
-            <div class="h-36 w-full img-fallback-bg">
+            <div class="h-36 w-full img-fallback-bg relative">
               <img src="assets/room-private.jpg" alt="テーブル完全個室" class="w-full h-full object-cover"
                    onerror="handleImageFallback(this, 'FULLY PRIVATE TABLE ROOM')" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-obsidian/85 text-gold border border-gold/40 text-[10px] font-bold" data-i18n="galScene1Tag">
+                接待・ビジネス会食におすすめ
+              </span>
             </div>
             <div class="p-3">
               <p class="text-xs font-bold text-gold" data-i18n="gal2Title">テーブル完全個室（3席）</p>
-              <p class="text-[11px] text-kinari/75 mt-0.5" data-i18n="gal2Desc">ご接待・記念日に最適。ディナーはペット同伴も可</p>
+              <p class="text-[11px] text-kinari/80 mt-0.5 leading-relaxed" data-i18n="gal2Desc">周りを気にせず商談やご会食に集中できる完全個室。ディナーはペット同伴も可。</p>
             </div>
           </div>
 
-          <!-- Slide 3: テーブル半個室 (room-semi.jpg) -->
+          <!-- Slide 2: 特製肉ケーキ（記念日・誕生日のお祝い） -->
           <div class="snap-start shrink-0 w-64 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
-            <div class="h-36 w-full img-fallback-bg">
+            <div class="h-36 w-full img-fallback-bg relative">
+              <img src="assets/anniv-birthday.jpg" alt="記念日・誕生日 特製肉ケーキ" class="w-full h-full object-cover object-center"
+                   onerror="handleImageFallback(this, 'ANNIVERSARY MEAT CAKE')" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-obsidian/85 text-gold border border-gold/40 text-[10px] font-bold" data-i18n="galScene2Tag">
+                記念日・誕生日のお祝いに
+              </span>
+            </div>
+            <div class="p-3">
+              <p class="text-xs font-bold text-gold" data-i18n="gal1Title">特製肉ケーキ・記念日プレート</p>
+              <p class="text-[11px] text-kinari/80 mt-0.5 leading-relaxed" data-i18n="gal1Desc">特別な日のディナーを華やかに彩るサプライズ演出。無煙ロースターで匂いも安心。</p>
+            </div>
+          </div>
+
+          <!-- Slide 3: テーブル半個室（ご家族・ご友人との会食） -->
+          <div class="snap-start shrink-0 w-64 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
+            <div class="h-36 w-full img-fallback-bg relative">
               <img src="assets/room-semi.jpg" alt="テーブル半個室" class="w-full h-full object-cover"
                    onerror="handleImageFallback(this, 'SEMI-PRIVATE TABLE ROOM')" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-obsidian/85 text-gold border border-gold/40 text-[10px] font-bold" data-i18n="galScene3Tag">
+                ご家族・ご友人との会食に
+              </span>
             </div>
             <div class="p-3">
               <p class="text-xs font-bold text-gold" data-i18n="gal3Title">テーブル半個室（3席・完全禁煙）</p>
-              <p class="text-[11px] text-kinari/75 mt-0.5" data-i18n="gal3Desc">終日禁煙でクリーンな空間。お子様連れも安心</p>
+              <p class="text-[11px] text-kinari/80 mt-0.5 leading-relaxed" data-i18n="gal3Desc">終日禁煙でクリーンな空間。お子様連れのファミリーやご友人同士の集まりに最適。</p>
             </div>
           </div>
 
-          <!-- Slide 4: 掘りごたつ座敷個室 (room-tatami.jpg) -->
+          <!-- Slide 4: 掘りごたつ座敷個室（ゆったり寛ぐご宴会・喫煙可） -->
           <div class="snap-start shrink-0 w-64 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
-            <div class="h-36 w-full img-fallback-bg">
+            <div class="h-36 w-full img-fallback-bg relative">
               <img src="assets/room-tatami.jpg" alt="掘りごたつ座敷個室" class="w-full h-full object-cover"
                    onerror="handleImageFallback(this, 'PRIVATE HORIGOTATSU ROOM')" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-obsidian/85 text-gold border border-gold/40 text-[10px] font-bold" data-i18n="galScene4Tag">
+                ゆったり寛ぐご宴会・愛煙家様へ
+              </span>
             </div>
             <div class="p-3">
               <p class="text-xs font-bold text-gold" data-i18n="gal4Title">掘りごたつ座敷個室（4席）</p>
-              <p class="text-[11px] text-kinari/75 mt-0.5" data-i18n="gal4Desc">足を伸ばせる和の個室。紙巻・加熱式たばこ喫煙可</p>
+              <p class="text-[11px] text-kinari/80 mt-0.5 leading-relaxed" data-i18n="gal4Desc">足を伸ばせる和の個室。紙巻・加熱式たばこ喫煙可で愛煙家様とのご会食にも重宝。</p>
             </div>
           </div>
 
           <!-- Slide 5: 入り口階段行燈 (entrance.jpg) -->
           <div class="snap-start shrink-0 w-64 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
-            <div class="h-36 w-full img-fallback-bg">
+            <div class="h-36 w-full img-fallback-bg relative">
               <img src="assets/entrance.jpg" alt="入り口階段行燈" class="w-full h-full object-cover"
                    onerror="handleImageFallback(this, 'ENTRANCE LANTERN')" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-obsidian/85 text-gold border border-gold/40 text-[10px] font-bold" data-i18n="galScene5Tag">
+                関内の隠れ家アプローチ
+              </span>
             </div>
             <div class="p-3">
-              <p class="text-xs font-bold text-gold" data-i18n="gal5Title">関内の隠れ家アプローチ</p>
-              <p class="text-[11px] text-kinari/75 mt-0.5" data-i18n="gal5Desc">相生町中央ビルB1。行燈が灯る静謐な入口</p>
+              <p class="text-xs font-bold text-gold" data-i18n="gal5Title">行燈が灯る静謐な入口</p>
+              <p class="text-[11px] text-kinari/80 mt-0.5 leading-relaxed" data-i18n="gal5Desc">相生町中央ビルB1。大切なゲストをお迎えするにふさわしい上質な佇まい。</p>
             </div>
           </div>
 
           <!-- Slide 6: エントランス (hero.jpg) -->
           <div class="snap-start shrink-0 w-64 rounded-xl overflow-hidden border border-white/10 bg-obsidian">
-            <div class="h-36 w-full img-fallback-bg">
+            <div class="h-36 w-full img-fallback-bg relative">
               <img src="assets/hero.jpg" alt="エントランス" class="w-full h-full object-cover"
                    onerror="handleImageFallback(this, 'TOUMA ENTRANCE')" />
+              <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-obsidian/85 text-gold border border-gold/40 text-[10px] font-bold" data-i18n="galScene6Tag">
+                全10室のプライベート空間
+              </span>
             </div>
             <div class="p-3">
-              <p class="text-xs font-bold text-gold" data-i18n="gal6Title">全10室のプライベート空間</p>
-              <p class="text-[11px] text-kinari/75 mt-0.5" data-i18n="gal6Desc">都会の喧騒を忘れ、上質な焼肉時間をお約束</p>
+              <p class="text-xs font-bold text-gold" data-i18n="gal6Title">都会の喧騒を忘れる焼肉時間</p>
+              <p class="text-[11px] text-kinari/80 mt-0.5 leading-relaxed" data-i18n="gal6Desc">デートからご接待・ご家族のお祝いまで、シーンに合わせてお席をご用意。</p>
             </div>
           </div>
         </div>
-        <p class="text-[10px] text-right text-kinari/50 mt-1.5" data-i18n="swipeHint">← 横にスワイプして写真を見る →</p>
+        <p class="text-[10px] text-right text-kinari/50 mt-1.5" data-i18n="swipeHint">← 横にスワイプして利用シーンを見る →</p>
       </div>
     </section>
 
@@ -659,9 +703,42 @@
           </p>
           <ul class="mt-3 space-y-1.5 text-xs text-kinari/80 list-disc list-inside marker:text-gold" id="c3-items"></ul>
         </article>
+
+        <!-- 【シークレット実装】記念日・誕生日サプライズ特設枠（1枚ワイド版） -->
+        <article class="rounded-2xl overflow-hidden bg-gradient-to-br from-[#231C14] via-[#171516] to-[#111115] border border-gold/45 shadow-lg">
+          <div class="relative h-56 sm:h-64 w-full img-fallback-bg overflow-hidden border-b border-gold/30">
+            <img src="assets/anniv-birthday.jpg" alt="川岸牧場 神戸ビーフ 特製肉ケーキ Happy Birthday"
+                 class="w-full h-full object-cover object-center"
+                 onerror="handleImageFallback(this, 'BIRTHDAY &amp; ANNIVERSARY MEAT CAKE')" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#171516] via-transparent to-black/15"></div>
+            <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded bg-obsidian/85 text-gold border border-gold/40 text-[10px] font-bold shadow">
+              ANNIVERSARY &amp; BIRTHDAY
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] text-gold font-mincho font-bold" data-i18n="annivSubTag">事前予約制・サプライズ演出</span>
+            </div>
+            <h4 class="font-mincho text-base sm:text-lg font-bold text-washi" data-i18n="annivTitle">
+              特別な日の祝宴に「特製肉ケーキ・記念日プレート」
+            </h4>
+            <p class="text-xs text-kinari/85 leading-relaxed" data-i18n="annivDesc">
+              お誕生日や結婚記念日、歓送迎会などの主役を驚かせる「川岸牧場 神戸ビーフ特製肉ケーキ」や、お好きなメッセージを添えた記念日デザートプレートをご用意いたします。全席個室のプライベート空間で記憶に残るひとときをお手伝いいたします。
+            </p>
+            <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] text-kinari/70" data-i18n="annivNote">※WEB予約時のご要望欄、またはお電話にてお気軽にご相談ください。</span>
+              <a id="link-anniv-reserve" href="https://booking.resty.jp/webrsv/search/s014494701/35542" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold/15 hover:bg-gold/25 border border-gold/50 text-gold text-xs font-bold transition-colors">
+                <span data-i18n="annivCta">記念日・コースをWEB予約する</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <!-- TAB 2: ランチ (LUNCH - 特製 台湾ラーメン 赤 / 白) -->
+      <!-- TAB 2: ランチ (LUNCH - 特製 台湾ラーメン 赤 / 白 ＋ その他ランチ案内) -->
       <div id="panel-lunch" class="menu-panel hidden space-y-3.5">
         <div class="rounded-xl bg-gold/10 border border-gold/35 px-4 py-2.5 text-xs text-kinari flex items-center gap-2.5">
           <span class="text-gold font-bold shrink-0">LUNCH TIME</span>
@@ -727,13 +804,21 @@
                 </div>
               </div>
             </div>
+
+            <!-- その他ランチメニューの案内 -->
+            <div class="rounded-xl bg-white/[0.04] border border-white/15 px-3.5 py-2.5 text-xs text-kinari/90 flex items-start gap-2">
+              <span class="text-gold shrink-0">✦</span>
+              <p data-i18n="otherLunchNote">
+                特製台湾ラーメンのほかにも、各種ランチメニューをご用意しております。当日のラインナップは店頭メニューにてご確認ください。
+              </p>
+            </div>
           </div>
         </article>
       </div>
 
       <!-- TAB 3: 名物・アラカルト (SIGNATURE & A LA CARTE WITH PHOTOS) -->
       <div id="panel-alacarte" class="menu-panel hidden space-y-4">
-        <!-- 名物・生刺し（3品すべて実写真カード） -->
+        <!-- 名物（3品すべて実写真カード） -->
         <div class="space-y-3">
           <div class="px-1">
             <span class="text-[10px] tracking-[0.2em] text-gold uppercase">SIGNATURE</span>
@@ -1087,19 +1172,25 @@
         ctaMap: "関内駅 徒歩圏内 / 地図",
         philTitle: "兵庫県「川岸牧場」限定仕入れの純血但馬牛",
         philBody: "神戸ビーフの最高峰と名高い兵庫県「川岸牧場」より厳選仕入れ。一貫した品質管理と極上の脂質・旨味を誇る純血但馬牛を、料理長が部位ごとの魅力を最大限に引き出すカットでご提供。煙や匂いがつきにくい無煙ガスロースター完備のため、大切なご接待やデートでも快適にお過ごしいただけます。",
-        gal1Title: "川岸牧場 厳選神戸ビーフ",
-        gal1Desc: "極上のサシと深い赤身の旨味を無煙ロースターで",
+        galScene1Tag: "接待・ビジネス会食におすすめ",
         gal2Title: "テーブル完全個室（3席）",
-        gal2Desc: "ご接待・記念日に最適。ディナーはペット同伴も可",
+        gal2Desc: "周りを気にせず商談やご会食に集中できる完全個室。ディナーはペット同伴も可。",
+        galScene2Tag: "記念日・誕生日のお祝いに",
+        gal1Title: "特製肉ケーキ・記念日プレート",
+        gal1Desc: "特別な日のディナーを華やかに彩るサプライズ演出。無煙ロースターで匂いも安心。",
+        galScene3Tag: "ご家族・ご友人との会食に",
         gal3Title: "テーブル半個室（3席・完全禁煙）",
-        gal3Desc: "終日禁煙でクリーンな空間。お子様連れも安心",
+        gal3Desc: "終日禁煙でクリーンな空間。お子様連れのファミリーやご友人同士の集まりに最適。",
+        galScene4Tag: "ゆったり寛ぐご宴会・愛煙家様へ",
         gal4Title: "掘りごたつ座敷個室（4席）",
-        gal4Desc: "足を伸ばせる和の個室。紙巻・加熱式たばこ喫煙可",
-        gal5Title: "関内の隠れ家アプローチ",
-        gal5Desc: "相生町中央ビルB1。行燈が灯る静謐な入口",
-        gal6Title: "全10室のプライベート空間",
-        gal6Desc: "都会の喧騒を忘れ、上質な焼肉時間をお約束",
-        swipeHint: "← 横にスワイプして写真を見る →",
+        gal4Desc: "足を伸ばせる和の個室。紙巻・加熱式たばこ喫煙可で愛煙家様とのご会食にも重宝。",
+        galScene5Tag: "関内の隠れ家アプローチ",
+        gal5Title: "行燈が灯る静謐な入口",
+        gal5Desc: "相生町中央ビルB1。大切なゲストをお迎えするにふさわしい上質な佇まい。",
+        galScene6Tag: "全10室のプライベート空間",
+        gal6Title: "都会の喧騒を忘れる焼肉時間",
+        gal6Desc: "デートからご接待・ご家族のお祝いまで、シーンに合わせてお席をご用意。",
+        swipeHint: "← 横にスワイプして利用シーンを見る →",
         menuHeading: "お品書き・コース",
         taxNote: "※税込価格併記",
         tabCourses: "コース",
@@ -1138,6 +1229,11 @@
           "香味ネギタン塩 1枚 / 和牛ハラミ 1枚 / 神戸BEEF ロース 1枚 / 厳選イチボ 1枚",
           "當麻の神髄 1枚 / 厳選ホルモン2種 各2枚 / 選べる〆 / デザート"
         ],
+        annivSubTag: "事前予約制・サプライズ演出",
+        annivTitle: "特別な日の祝宴に「特製肉ケーキ・記念日プレート」",
+        annivDesc: "お誕生日や結婚記念日、歓送迎会などの主役を驚かせる「川岸牧場 神戸ビーフ特製肉ケーキ」や、お好きなメッセージを添えた記念日デザートプレートをご用意いたします。全席個室のプライベート空間で記憶に残るひとときをお手伝いいたします。",
+        annivNote: "※WEB予約時のご要望欄、またはお電話にてお気軽にご相談ください。",
+        annivCta: "記念日・コースをWEB予約する",
         lunchHoursNote: "月曜・水曜・金曜 11:30〜14:30（祝日ランチ休業）",
         ramenRedTag: "赤 / AKA",
         ramenRedCatch: "本気の刺激か。",
@@ -1154,6 +1250,7 @@
         meshiS: "＊ 小（お茶碗軽め）",
         meshiM: "＊ 中（しっかり一杯）",
         meshiL: "＊ 大（飯 大盛）",
+        otherLunchNote: "特製台湾ラーメンのほかにも、各種ランチメニューをご用意しております。当日のラインナップは店頭メニューにてご確認ください。",
         sigHeading: "當麻名物",
         tagMeibutsu: "名物看板",
         itemShinzui: "當麻の神髄",
@@ -1237,19 +1334,25 @@
         ctaMap: "Near Kannai Sta. / Map",
         philTitle: "Exclusive Kawagishi Farm Purebred Kobe Beef",
         philBody: "We source directly from Hyogo's prestigious Kawagishi Farm, renowned for raising the pinnacle of purebred Tajima Kobe Beef. Each cut is precision-trimmed by our head chef and grilled on state-of-the-art smokeless gas roasters—keeping your clothes odor-free for business dinners or special dates.",
-        gal1Title: "Kawagishi Farm Kobe Beef",
-        gal1Desc: "Exquisite marbling & rich lean umami on smokeless roasters",
+        galScene1Tag: "Ideal for Business & Executive Dinners",
         gal2Title: "Fully Private Table Rooms (3 Rooms)",
-        gal2Desc: "Ideal for business & dates. Pet-friendly at dinner",
+        gal2Desc: "Complete privacy for business meetings & entertaining. Pet-friendly during dinner.",
+        galScene2Tag: "Perfect for Anniversaries & Birthdays",
+        gal1Title: "Special Meat Cake & Anniversary Plate",
+        gal1Desc: "Memorable surprise presentations for special celebrations, grilled odor-free.",
+        galScene3Tag: "Great for Families & Friends",
         gal3Title: "Semi-Private Table Rooms (3 Rooms)",
-        gal3Desc: "100% Non-smoking all day. Great for families",
+        gal3Desc: "100% Non-smoking all day. Clean, comfortable space ideal for families with children.",
+        galScene4Tag: "Relaxed Banquets & Smokers",
         gal4Title: "Private Tatami Rooms (4 Rooms)",
-        gal4Desc: "Horigotatsu sunken seating. Cigarettes & heated tobacco OK",
-        gal5Title: "Hidden Entrance in Kannai",
-        gal5Desc: "B1F Aioicho Chuo Bldg., lit by traditional Japanese lanterns",
-        gal6Title: "10 Exclusive Private Spaces",
-        gal6Desc: "Escape the city bustle for refined yakiniku dining",
-        swipeHint: "← Swipe to explore photos →",
+        gal4Desc: "Horigotatsu sunken seating. Cigarettes & heated tobacco permitted.",
+        galScene5Tag: "Hidden Entrance in Kannai",
+        gal5Title: "Serene Lantern-Lit Approach",
+        gal5Desc: "B1F Aioicho Chuo Bldg. A refined entrance worthy of welcoming honored guests.",
+        galScene6Tag: "10 Exclusive Private Spaces",
+        gal6Title: "Refined Yakiniku Away from the Bustle",
+        gal6Desc: "Tailored private seating for romantic dates, business dinners, and family gatherings.",
+        swipeHint: "← Swipe to explore dining scenes →",
         menuHeading: "Menu & Courses",
         taxNote: "*Prices include tax",
         tabCourses: "Courses",
@@ -1288,6 +1391,11 @@
           "Scallion Salted Tongue / Wagyu Skirt Steak / Kobe Beef Loin / Aitchbone",
           "Signature 'Touma no Shinzui' / 2 Selected Offal Cuts / Finale & Dessert"
         ],
+        annivSubTag: "Advance Reservation Surprise",
+        annivTitle: "Special 'Kobe Beef Meat Cake & Anniversary Plate'",
+        annivDesc: "Celebrate birthdays, anniversaries, and milestones with our signature Kawagishi Farm Kobe Beef Meat Cake or a personalized message dessert plate in the privacy of your own room.",
+        annivNote: "*Please request in the reservation notes or contact us by phone in advance.",
+        annivCta: "Book Anniversary / Course Online",
         lunchHoursNote: "Mon, Wed & Fri 11:30–14:30 (Closed on Public Holidays)",
         ramenRedTag: "RED / AKA",
         ramenRedCatch: "Bold Spicy Thrill.",
@@ -1304,6 +1412,7 @@
         meshiS: "* Small Bowl",
         meshiM: "* Medium Bowl",
         meshiL: "* Large Bowl",
+        otherLunchNote: "In addition to our Special Taiwan Ramen, various other lunch dishes are available. Please check the daily menu at the restaurant.",
         sigHeading: "Signature Specialties",
         tagMeibutsu: "SIGNATURE",
         itemShinzui: "Touma no Shinzui (Sukiyaki Style)",
@@ -1387,19 +1496,25 @@
         ctaMap: "關內站步行圈內 / 地圖",
         philTitle: "兵庫縣「川岸牧場」限定採購之純血但馬牛",
         philBody: "本店由神戶牛最高殿堂「川岸牧場」直接限量採購純血但馬牛。料理長依各部位特性精準手切，並全席採用無煙瓦斯烤爐，不易產生油煙與異味，商務宴請或紀念日約會皆能優雅享受。",
-        gal1Title: "川岸牧場 嚴選神戶牛",
-        gal1Desc: "極致油花與醇厚赤身旨味，以無煙烤爐完美呈現",
+        galScene1Tag: "推薦用於商務接待・重要宴請",
         gal2Title: "桌席完全個室（3室）",
-        gal2Desc: "商務宴請、紀念日首選。晚餐時段可攜帶寵物",
+        gal2Desc: "不受打擾、專注於商談與宴請的完全獨立包廂。晚餐時段可攜帶寵物。",
+        galScene2Tag: "適合紀念日・生日慶祝",
+        gal1Title: "特製肉蛋糕・紀念日甜點盤",
+        gal1Desc: "為特別的日子增添華麗色彩的驚喜演出，無煙烤爐不沾染異味。",
+        galScene3Tag: "適合家庭聚餐・親友相聚",
         gal3Title: "桌席半個室（3室・全面禁菸）",
-        gal3Desc: "全天禁菸清新空間，攜帶兒童用餐也安心",
+        gal3Desc: "全天禁菸清新空間，最適合攜帶兒童的家庭及親友聚會。",
+        galScene4Tag: "舒適宴會・吸菸貴賓首選",
         gal4Title: "掘式暖桌和室個室（4室）",
-        gal4Desc: "舒適伸展雙腿的和風包廂，紙菸與加熱菸皆可",
-        gal5Title: "關內隱密質感入口",
-        gal5Desc: "相生町中央大樓B1，和風行燈點亮的靜謐階梯",
-        gal6Title: "全10室私密包廂空間",
-        gal6Desc: "遠離都市喧囂，享受頂級神戶牛燒肉時光",
-        swipeHint: "← 左右滑動瀏覽更多照片 →",
+        gal4Desc: "舒適伸展雙腿的和風包廂，紙菸與加熱菸皆可。",
+        galScene5Tag: "關內隱密質感入口",
+        gal5Title: "和風行燈點亮的靜謐階梯",
+        gal5Desc: "相生町中央大樓B1，迎接重要賓客的高雅門面。",
+        galScene6Tag: "全10室私密包廂空間",
+        gal6Title: "遠離都市喧囂的頂級燒肉時光",
+        gal6Desc: "從約會、商務接待到家庭慶祝，依不同場合為您安排最合適的席位。",
+        swipeHint: "← 左右滑動瀏覽不同使用場景 →",
         menuHeading: "精選菜單・套餐",
         taxNote: "※均標示含稅價格",
         tabCourses: "精選套餐",
@@ -1438,6 +1553,11 @@
           "蔥鹽牛舌 / 和牛橫膈膜 / 神戶牛里肌 / 嚴選臀肉蓋",
           "招牌「當麻之神髓」 / 嚴選內臟2種 / 自選主食 / 甜點"
         ],
+        annivSubTag: "需提前預約・驚喜慶祝",
+        annivTitle: "特別日子的饗宴「特製肉蛋糕・紀念日甜點盤」",
+        annivDesc: "為生日、結婚紀念日或歡送會的主角準備令人驚豔的「川岸牧場神戶牛特製肉蛋糕」或客製化祝福甜點盤，於全室個室的私密空間中創造難忘回憶。",
+        annivNote: "※請於線上預約備註欄填寫，或來電洽詢。",
+        annivCta: "線上預約紀念日・套餐",
         lunchHoursNote: "週一・週三・週五 11:30〜14:30（國定假日午間公休）",
         ramenRedTag: "紅 / AKA",
         ramenRedCatch: "極致的刺激。",
@@ -1454,6 +1574,7 @@
         meshiS: "＊ 小碗（輕量）",
         meshiM: "＊ 中碗（標準）",
         meshiL: "＊ 大碗（增量）",
+        otherLunchNote: "除了特製台灣拉麵外，本店亦提供多款精選午間套餐，當日餐點內容歡迎參閱店內菜單。",
         sigHeading: "當麻招牌名物",
         tagMeibutsu: "鎮店招牌",
         itemShinzui: "當麻之神髓",
@@ -1537,19 +1658,25 @@
         ctaMap: "칸나이역 도보권 / 지도",
         philTitle: "효고현 '카와기시 목장' 한정 매입 순혈 다지마규",
         philBody: "고베 비프의 최고봉으로 꼽히는 효고현 '카와기시 목장'에서 엄선하여 직송합니다. 부위별 매력을 극대화하는 셰프의 정교한 커팅과 연기·냄새가 배지 않는 무연 가스 로스터로 비즈니스 접대나 기념일에도 쾌적하게 즐기실 수 있습니다.",
-        gal1Title: "카와기시 목장 엄선 고베규",
-        gal1Desc: "최상의 마블링과 깊은 육향을 무연 로스터로 완성",
+        galScene1Tag: "비즈니스 접대·중요 회식 추천",
         gal2Title: "테이블 완전 개실 (3실)",
-        gal2Desc: "비즈니스 접대·기념일 최적. 디너 반려동물 동반 가능",
+        gal2Desc: "주변 시선 없이 비즈니스 상담과 접대에 집중할 수 있는 프라이빗 룸. 디너 반려동물 동반 가능.",
+        galScene2Tag: "기념일·생일 축하에 추천",
+        gal1Title: "특제 고기 케이크·기념일 플레이트",
+        gal1Desc: "특별한 날의 디너를 화려하게 빛내는 서프라이즈 연출. 무연 로스터로 냄새 걱정도 없습니다.",
+        galScene3Tag: "가족 외식·지인 모임에 추천",
         gal3Title: "테이블 반개실 (3실·전면 금연)",
-        gal3Desc: "종일 금연 쾌적한 공간. 어린이 동반 고객님께 추천",
+        gal3Desc: "종일 금연 쾌적한 공간으로 어린이 동반 가족이나 지인 모임에 최적입니다.",
+        galScene4Tag: "여유로운 연회·흡연 고객님께 추천",
         gal4Title: "호리고타츠 좌식 개실 (4실)",
-        gal4Desc: "다리를 뻗을 수 있는 일본식 룸. 연초·전자담배 가능",
-        gal5Title: "칸나이의 프라이빗 입구",
-        gal5Desc: "아이오이초 중앙빌딩 B1, 일본 전통 등불이 밝히는 입구",
-        gal6Title: "총 10실의 프라이빗 다이닝",
-        gal6Desc: "도심의 번잡함을 벗어나 품격 있는 야키니쿠를 경험하세요",
-        swipeHint: "← 옆으로 스와이프하여 사진 보기 →",
+        gal4Desc: "다리를 뻗을 수 있는 일본식 룸. 연초·전자담배 가능으로 애연가와의 회식에도 적합합니다.",
+        galScene5Tag: "칸나이의 프라이빗 입구",
+        gal5Title: "일본 전통 등불이 밝히는 입구",
+        gal5Desc: "아이오이초 중앙빌딩 B1, 소중한 손님을 맞이하기에 손색없는 품격 있는 입구.",
+        galScene6Tag: "총 10실의 프라이빗 다이닝",
+        gal6Title: "도심의 번잡함을 잊는 야키니쿠 시간",
+        gal6Desc: "데이트부터 비즈니스 접대, 가족 축하 모임까지 목적에 맞는 좌석을 준비해 드립니다.",
+        swipeHint: "← 옆으로 스와이프하여 이용 장면 보기 →",
         menuHeading: "메뉴 및 코스 안내",
         taxNote: "※세금 포함 가격 병기",
         tabCourses: "코스",
@@ -1588,6 +1715,11 @@
           "파소금 우설 / 와규 안창살 / 고베규 등심 / 엄선 보섭살",
           "시그니처 '토우마의 진수' / 엄선 호르몬 2종 / 선택 식사 / 디저트"
         ],
+        annivSubTag: "사전 예약제·서프라이즈 연출",
+        annivTitle: "특별한 날의 축하연 '특제 고기 케이크·기념일 플레이트'",
+        annivDesc: "생일이나 결혼기념일, 환송영회의 주인공을 위한 '카와기시 목장 고베규 특제 고기 케이크'와 맞춤 메시지 디저트 플레이트를 준비해 드립니다. 프라이빗 룸에서 잊지 못할 순간을 만들어 보세요.",
+        annivNote: "※온라인 예약 요청사항란 또는 전화로 편하게 문의해 주세요.",
+        annivCta: "기념일·코스 온라인 예약하기",
         lunchHoursNote: "월요일·수요일·금요일 11:30〜14:30 (공휴일 런치 휴무)",
         ramenRedTag: "레드 / AKA",
         ramenRedCatch: "본격적인 자극인가.",
@@ -1604,6 +1736,7 @@
         meshiS: "＊ 소 (가벼운 한 공기)",
         meshiM: "＊ 중 (든든한 한 그릇)",
         meshiL: "＊ 대 (곱빼기)",
+        otherLunchNote: "특제 대만 라멘 외에도 다양한 런치 메뉴가 준비되어 있습니다. 당일 메뉴는 매장 내 메뉴판에서 확인해 주세요.",
         sigHeading: "토마 대표 메뉴",
         tagMeibutsu: "대표메뉴",
         itemShinzui: "토마의 진수 (야키스키 스타일)",
@@ -1740,6 +1873,7 @@
       const tabelogUrl = SITE_CONFIG.urls.tabelogReserve[lang] || SITE_CONFIG.urls.tabelogReserve.ja;
       document.getElementById('link-resty').href = restyUrl;
       document.getElementById('bottom-resty').href = restyUrl;
+      document.getElementById('link-anniv-reserve').href = restyUrl;
       document.getElementById('link-tabelog-reserve').href = tabelogUrl;
     }
 
