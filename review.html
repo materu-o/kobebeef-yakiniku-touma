@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3GV7JEFXB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3GV7JEFXB');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>お客様アンケート・口コミのご案内｜神戸牛焼肉 當麻（関内）</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./favicon.png" />
+  <link rel="apple-touch-icon" href="./favicon.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0B0C',
+            sumi: '#151518',
+            washi: '#F5F2EB',
+            kinari: '#E6DFD1',
+            gold: {
+              DEFAULT: '#C5A059',
+              light: '#DFC07D',
+              dark: '#9A7838'
+            }
+          },
+          fontFamily: {
+            mincho: ['"Shippori Mincho"', 'serif'],
+            sans: ['"Noto Sans JP"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #0B0B0C;
+      color: #F5F2EB;
+      font-family: 'Noto Sans JP', sans-serif;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(197, 160, 89, 0.12) 0%, transparent 55%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 6px);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #D8B772 0%, #C5A059 50%, #9E7B39 100%);
+    }
+    .gold-border {
+      border-color: rgba(197, 160, 89, 0.35);
+    }
+    .card-washi {
+      background: linear-gradient(180deg, rgba(26, 26, 31, 0.95) 0%, rgba(17, 17, 21, 0.98) 100%);
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.85);
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-gold selection:text-obsidian min-h-screen flex flex-col justify-between pb-10">
+
+  <!-- ==================== STICKY HEADER & 4-LANGUAGE SWITCHER ==================== -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-obsidian/92 border-b gold-border">
+    <div class="max-w-md mx-auto px-4 py-2.5 flex items-center justify-between gap-2">
+      <a href="./index.html" class="flex items-center gap-2 text-xs text-kinari/80 hover:text-gold transition-colors">
+        <span>←</span>
+        <span data-i18n="backHome">公式トップへ</span>
+      </a>
+
+      <!-- 4言語瞬時切替ピル -->
+      <div class="flex items-center bg-sumi border gold-border rounded-full p-0.5 text-[11px] font-medium" role="group" aria-label="Language Switcher">
+        <button onclick="setLanguage('ja')" id="btn-lang-ja" class="lang-btn px-2.5 py-1 rounded-full transition-all">JP</button>
+        <button onclick="setLanguage('en')" id="btn-lang-en" class="lang-btn px-2.5 py-1 rounded-full transition-all">EN</button>
+        <button onclick="setLanguage('zh')" id="btn-lang-zh" class="lang-btn px-2.5 py-1 rounded-full transition-all">繁</button>
+        <button onclick="setLanguage('ko')" id="btn-lang-ko" class="lang-btn px-2.5 py-1 rounded-full transition-all">韓</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-md w-full mx-auto px-4 pt-6 space-y-6">
+
+    <!-- ==================== 1. BRAND LOGO & SNS ICONS ==================== -->
+    <section class="text-center space-y-3">
+      <div class="flex justify-center">
+        <img src="assets/yakiniku_touma_logo_yoko_white.png"
+             alt="神戸牛焼肉 當麻"
+             class="h-14 w-auto object-contain"
+             onerror="this.style.display='none'; document.getElementById('fallback-title').classList.remove('hidden');" />
+        <h1 id="fallback-title" class="hidden font-mincho text-2xl font-bold tracking-wider text-washi">神戸牛焼肉 當麻</h1>
+      </div>
+
+      <!-- SNSリンクアイコン列 -->
+      <div class="flex items-center justify-center gap-4 pt-1">
+        <a href="https://www.instagram.com/yakinikutouma/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+           class="w-9 h-9 rounded-full bg-sumi border gold-border flex items-center justify-center text-kinari hover:text-gold hover:border-gold transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.facebook.com/yakinikutouma/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"
+           class="w-9 h-9 rounded-full bg-sumi border gold-border flex items-center justify-center text-kinari hover:text-gold hover:border-gold transition-colors">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+        </a>
+        <a href="https://x.com/yakinikutouma" target="_blank" rel="noopener noreferrer" aria-label="X"
+           class="w-9 h-9 rounded-full bg-sumi border gold-border flex items-center justify-center text-kinari hover:text-gold hover:border-gold transition-colors">
+          <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 2. HOSPITALITY OFFER & PRIMARY ACTIONS ==================== -->
+    <section class="card-washi rounded-2xl p-5 sm:p-6 space-y-5 relative overflow-hidden">
+      <div class="text-center space-y-2">
+        <span class="inline-block px-3 py-0.5 rounded-full bg-gold/15 text-gold border border-gold/40 text-[11px] font-bold tracking-wider" data-i18n="offerBadge">
+          【約1分で終わる、小さなお願い】
+        </span>
+        <h2 class="font-mincho text-lg sm:text-xl font-bold text-washi leading-snug" data-i18n="offerTitle">
+          「大人の隠れ家」個室でのひとときは<br>いかがでしたでしょうか。
+        </h2>
+        <p class="text-xs text-kinari/85 leading-relaxed" data-i18n="offerSub">
+          率直なご感想やご意見をお聞かせください。
+        </p>
+      </div>
+
+      <!-- メインアクション2本柱 -->
+      <div class="space-y-3">
+        <!-- 1. お客様アンケート（GAS ➔ Googleフォーム ➔ AI口コミ生成） -->
+        <a href="https://script.google.com/macros/s/AKfycbyYcUXvrVEcokxqtX2rzchUD6qa8H7QPFoNhaJWXx35uFAsamVnhG5OXX36y2nPZW1Q/exec?p=form"
+           target="_blank" rel="noopener noreferrer"
+           class="gold-gradient text-obsidian w-full py-4 px-4 rounded-xl font-bold text-sm sm:text-base flex items-center justify-between shadow-lg shadow-gold/25 active:scale-[0.99] transition-transform">
+          <span class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-obsidian/15 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </span>
+            <span class="text-left leading-tight">
+              <span class="block" data-i18n="btnSurvey">お客様アンケートに答える</span>
+              <span class="block text-[10px] font-medium opacity-85 mt-0.5" data-i18n="btnSurveySub">タップで簡単回答（所要時間 約30秒）</span>
+            </span>
+          </span>
+          <span class="text-lg font-bold shrink-0">→</span>
+        </a>
+
+        <!-- 2. 公式LINEお友達登録 -->
+        <a href="https://lin.ee/51pYaRs"
+           target="_blank" rel="noopener noreferrer"
+           class="w-full py-3.5 px-4 rounded-xl bg-[#06C755]/15 hover:bg-[#06C755]/25 border border-[#06C755]/60 text-washi text-sm font-bold flex items-center justify-between active:scale-[0.99] transition-all">
+          <span class="flex items-center gap-3">
+            <span class="w-8 h-8 rounded-lg bg-[#06C755] text-white flex items-center justify-center font-bold text-xs shrink-0">
+              LINE
+            </span>
+            <span class="text-left leading-tight">
+              <span class="block" data-i18n="btnLine">公式LINEお友達登録</span>
+              <span class="block text-[10px] font-normal text-kinari/80 mt-0.5" data-i18n="btnLineSub">限定クーポン・次回予約もこちらから</span>
+            </span>
+          </span>
+          <span class="text-[#06C755] text-lg font-bold shrink-0">→</span>
+        </a>
+      </div>
+
+      <!-- 一口デザート進呈案内ボックス -->
+      <div class="rounded-xl bg-obsidian/90 border border-gold/40 p-3.5 text-center space-y-1">
+        <p class="text-xs font-bold text-gold" data-i18n="dessertTitle">
+          🎁 回答完了画面、またはLINE登録画面のご提示で
+        </p>
+        <p class="text-xs sm:text-sm font-mincho font-bold text-washi" data-i18n="dessertDesc">
+          その場で本日の「一口デザート」をサービスいたします
+        </p>
+        <p class="text-[10px] text-kinari/65 pt-0.5" data-i18n="dessertNote">
+          ※画面をスタッフまでお気軽にお見せください。
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DIRECT REVIEW PORTALS (MULTILINGUAL) ==================== -->
+    <section class="card-washi rounded-2xl p-5 space-y-3.5">
+      <div class="space-y-1">
+        <span class="text-[10px] tracking-[0.2em] text-gold uppercase block">DIRECT REVIEW</span>
+        <h3 class="font-mincho text-base font-bold text-washi" data-i18n="directHeading">
+          各グルメ・旅行サイトへの直接投稿
+        </h3>
+        <p class="text-[11px] text-kinari/75 leading-relaxed" data-i18n="directSub">
+          いつもご利用いただいているサイトから直接ご感想をお寄せいただくことも可能です。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5 text-xs font-bold">
+        <!-- Google マップ -->
+        <a href="https://maps.google.com/?q=神奈川県横浜市中区相生町2-31+相生町中央ビルB1+神戸牛焼肉+當麻"
+           target="_blank" rel="noopener noreferrer"
+           class="py-3 px-3 rounded-xl bg-sumi hover:bg-white/5 border border-white/15 hover:border-gold/50 flex items-center justify-between text-washi transition-colors">
+          <span>Google Maps</span>
+          <span class="text-gold">↗</span>
+        </a>
+
+        <!-- 食べログ -->
+        <a href="https://tabelog.com/kanagawa/A1401/A140104/14102836/"
+           target="_blank" rel="noopener noreferrer"
+           class="py-3 px-3 rounded-xl bg-sumi hover:bg-white/5 border border-white/15 hover:border-gold/50 flex items-center justify-between text-washi transition-colors">
+          <span data-i18n="siteTabelog">食べログ</span>
+          <span class="text-gold">↗</span>
+        </a>
+
+        <!-- TripAdvisor -->
+        <a href="https://www.tripadvisor.jp/Restaurant_Review-g298173-d34876370-Reviews-Kobe_Beef_Yakiniku_Toma-Yokohama_Kanagawa_Prefecture_Kanto.html"
+           target="_blank" rel="noopener noreferrer"
+           class="py-3 px-3 rounded-xl bg-sumi hover:bg-white/5 border border-white/15 hover:border-gold/50 flex items-center justify-between text-washi transition-colors">
+          <span>TripAdvisor</span>
+          <span class="text-gold">↗</span>
+        </a>
+
+        <!-- 大衆点評（店名コピー機能） -->
+        <button type="button" onclick="copyShopName()"
+                class="py-3 px-3 rounded-xl bg-sumi hover:bg-white/5 border border-white/15 hover:border-gold/50 flex items-center justify-between text-washi text-left transition-colors">
+          <span data-i18n="siteDianping">大眾點評 / 小紅書</span>
+          <span class="text-gold text-[11px]" id="copy-badge">COPY</span>
+        </button>
+      </div>
+
+      <!-- コピー完了通知 -->
+      <p id="copy-toast" class="hidden text-[11px] text-center text-emerald-400 bg-emerald-950/60 border border-emerald-500/30 rounded-lg py-1.5 px-2" data-i18n="copyToast">
+        店名「神戸牛焼肉 當麻」をコピーしました！アプリで検索してご投稿ください。
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-md w-full mx-auto px-4 pt-8 text-center text-[10px] text-kinari/45 tracking-wider">
+    <p>&copy; KOBE BEEF YAKINIKU TOUMA. All Rights Reserved.</p>
+  </footer>
+
+  <!-- ==================== 4-LANGUAGE DICTIONARY & LOGIC ==================== -->
+  <script>
+    const I18N = {
+      ja: {
+        backHome: "公式トップへ",
+        offerBadge: "【約1分で終わる、小さなお願い】",
+        offerTitle: "「大人の隠れ家」個室でのひとときは\nいかがでしたでしょうか。",
+        offerSub: "率直なご感想やご意見をお聞かせください。",
+        btnSurvey: "お客様アンケートに答える",
+        btnSurveySub: "タップで簡単回答（所要時間 約30秒）",
+        btnLine: "公式LINEお友達登録",
+        btnLineSub: "限定クーポン・次回予約もこちらから",
+        dessertTitle: "🎁 回答完了画面、またはLINE登録画面のご提示で",
+        dessertDesc: "その場で本日の「一口デザート」をサービスいたします",
+        dessertNote: "※画面をスタッフまでお気軽にお見せください。",
+        directHeading: "各グルメ・旅行サイトへの直接投稿",
+        directSub: "いつもご利用いただいているサイトから直接ご感想をお寄せいただくことも可能です。",
+        siteTabelog: "食べログ",
+        siteDianping: "大眾點評 / 小紅書",
+        copyToast: "店名「神戸牛焼肉 當麻」をコピーしました！アプリで検索してご投稿ください。"
+      },
+      en: {
+        backHome: "Official Home",
+        offerBadge: "[A Quick 1-Minute Favor]",
+        offerTitle: "How was your private dining experience\nat Kobe Beef Yakiniku Touma?",
+        offerSub: "We would truly appreciate your honest feedback.",
+        btnSurvey: "Answer Guest Survey",
+        btnSurveySub: "Quick tap survey (takes ~30 seconds)",
+        btnLine: "Add Official LINE Friend",
+        btnLineSub: "Get special offers & easy future bookings",
+        dessertTitle: "🎁 Show the survey completion screen or LINE screen",
+        dessertDesc: "Enjoy a complimentary 'Bite-Sized Dessert' right now!",
+        dessertNote: "*Please feel free to show your screen to our staff.",
+        directHeading: "Post Directly on Review Platforms",
+        directSub: "You can also share your experience directly on your favorite platform.",
+        siteTabelog: "Tabelog",
+        siteDianping: "Dianping / RED",
+        copyToast: "Copied '神戸牛焼肉 當麻'! Please paste it into the app search bar."
+      },
+      zh: {
+        backHome: "返回官方首頁",
+        offerBadge: "【僅需1分鐘的小小請求】",
+        offerTitle: "請問您在「大人隱密包廂」的用餐時光\n還滿意嗎？",
+        offerSub: "歡迎與我們分享您最真實的感想與建議。",
+        btnSurvey: "填寫顧客滿意度問卷",
+        btnSurveySub: "輕鬆點擊即可完成（約需30秒）",
+        btnLine: "加入官方 LINE 好友",
+        btnLineSub: "領取限定優惠券・下次預約更方便",
+        dessertTitle: "🎁 出示問卷完成畫面或 LINE 好友畫面",
+        dessertDesc: "現場立即招待今日「特製一口甜點」乙份",
+        dessertNote: "※請隨時向服務人員出示您的手機畫面。",
+        directHeading: "直接前往各大美食・旅遊平台分享評價",
+        directSub: "您也可以直接透過平時慣用的平台留下寶貴心得。",
+        siteTabelog: "Tabelog (食ベログ)",
+        siteDianping: "大眾點評 / 小紅書",
+        copyToast: "已複製店名「神戸牛焼肉 當麻」！請開啟 App 搜尋並發表評價。"
+      },
+      ko: {
+        backHome: "공식 홈으로",
+        offerBadge: "[약 1분이면 끝나는 작은 부탁]",
+        offerTitle: "프라이빗 룸에서의 식사 시간은\n만족스러우셨나요?",
+        offerSub: "솔직한 소감과 의견을 들려주시면 감사하겠습니다.",
+        btnSurvey: "고객 설문조사 참여하기",
+        btnSurveySub: "간편 탭 응답 (소요시간 약 30초)",
+        btnLine: "공식 LINE 친구 추가",
+        btnLineSub: "한정 쿠폰 및 다음 예약도 간편하게",
+        dessertTitle: "🎁 설문 완료 화면 또는 LINE 친구 화면 제시 시",
+        dessertDesc: "그 자리에서 오늘의 '한입 디저트'를 서비스해 드립니다",
+        dessertNote: "※화면을 직원에게 편하게 보여주세요.",
+        directHeading: "각 리뷰·여행 사이트에 직접 후기 남기기",
+        directSub: "평소 이용하시는 플랫폼에서 직접 후기를 남겨주실 수도 있습니다.",
+        siteTabelog: "타베로그 (Tabelog)",
+        siteDianping: "따중디엔핑 / 샤오홍슈",
+        copyToast: "매장명 '神戸牛焼肉 當麻'가 복사되었습니다! 앱에서 검색해 후기를 남겨주세요."
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = I18N[lang] || I18N.ja;
+      document.documentElement.lang = lang === 'zh' ? 'zh-Hant' : lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('gold-gradient', 'text-obsidian', 'font-bold');
+        btn.classList.add('text-kinari/75');
+      });
+      const activeBtn = document.getElementById(`btn-lang-${lang}`);
+      if (activeBtn) {
+        activeBtn.classList.add('gold-gradient', 'text-obsidian', 'font-bold');
+        activeBtn.classList.remove('text-kinari/75');
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = String(dict[key]).replace(/\n/g, '<br>');
+        }
+      });
+    }
+
+    function copyShopName() {
+      const text = "神戸牛焼肉 當麻";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(showCopyFeedback);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showCopyFeedback();
+      }
+    }
+
+    function showCopyFeedback() {
+      const toast = document.getElementById('copy-toast');
+      const badge = document.getElementById('copy-badge');
+      if (toast) toast.classList.remove('hidden');
+      if (badge) badge.textContent = "OK!";
+      setTimeout(() => {
+        if (badge) badge.textContent = "COPY";
+      }, 2500);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const navLang = (navigator.language || '').toLowerCase();
+      let initLang = 'ja';
+      if (navLang.startsWith('en')) initLang = 'en';
+      else if (navLang.startsWith('zh')) initLang = 'zh';
+      else if (navLang.startsWith('ko')) initLang = 'ko';
+      setLanguage(initLang);
+    });
+  </script>
+</body>
+</html>
