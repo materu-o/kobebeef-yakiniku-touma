@@ -1,0 +1,27 @@
+# robots.txt for 神戸牛焼肉 當麻 (Kobe Beef Yakiniku Touma)
+User-agent: *
+Allow: /
+
+# Major AI Search & LLM Crawlers (Explicitly Allowed)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+Sitemap: https://materu-o.github.io/kobebeef-yakiniku-touma/sitemap.xml
