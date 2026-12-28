@@ -123,7 +123,8 @@
           "https://www.facebook.com/yakinikutouma/",
           "https://x.com/yakinikutouma",
           "https://page.line.me/958isceq?oat_referrer=PROFILE&openQrModal=true",
-          "https://tabelog.com/kanagawa/A1401/A140104/14102836/"
+          "https://tabelog.com/kanagawa/A1401/A140104/14102836/",
+          "https://www.tripadvisor.jp/Restaurant_Review-g298173-d34876370-Reviews-Kobe_Beef_Yakiniku_Touma-Yokohama_Kanagawa_Prefecture_Kanto.html"
         ],
         "image": [
           "https://materu-o.github.io/kobebeef-yakiniku-touma/assets/hero.jpg",
@@ -351,7 +352,8 @@
           line: "https://page.line.me/958isceq?oat_referrer=PROFILE&openQrModal=true",
           facebook: "https://www.facebook.com/yakinikutouma/",
           x: "https://x.com/yakinikutouma",
-          tabelogTop: "https://tabelog.com/kanagawa/A1401/A140104/14102836/"
+          tabelogTop: "https://tabelog.com/kanagawa/A1401/A140104/14102836/",
+          tripadvisor: "https://www.tripadvisor.jp/Restaurant_Review-g298173-d34876370-Reviews-Kobe_Beef_Yakiniku_Touma-Yokohama_Kanagawa_Prefecture_Kanto.html"
         }
       },
       // ローカル assets/ フォルダ内の公式ロゴ＆実写真マッピング
@@ -1115,6 +1117,10 @@
           <span>X (Twitter)</span>
           <span class="text-gold">↗</span>
         </a>
+        <a id="sns-tripadvisor" href="https://www.tripadvisor.jp/Restaurant_Review-g298173-d34876370-Reviews-Kobe_Beef_Yakiniku_Touma-Yokohama_Kanagawa_Prefecture_Kanto.html" target="_blank" rel="noopener noreferrer" class="card-washi py-3 px-3.5 rounded-xl flex items-center justify-between hover:border-gold/60 transition-colors col-span-2">
+          <span>Tripadvisor</span>
+          <span class="text-gold">↗</span>
+        </a>
       </div>
 
       <!-- 店舗基本情報カード（assets/entrance.jpg バナー付き） -->
@@ -1844,6 +1850,7 @@
       document.getElementById('sns-line').href = SITE_CONFIG.urls.sns.line;
       document.getElementById('sns-fb').href = SITE_CONFIG.urls.sns.facebook;
       document.getElementById('sns-x').href = SITE_CONFIG.urls.sns.x;
+      document.getElementById('sns-tripadvisor').href = SITE_CONFIG.urls.sns.tripadvisor;
 
       // ブラウザ言語自動判定
       const navLang = (navigator.language || '').toLowerCase();
