@@ -182,7 +182,7 @@
           "postalCode": "231-0012",
           "addressRegion": "神奈川県",
           "addressLocality": "横浜市中区",
-          "streetAddress": "相生町2-31 相生町中央ビルB1",
+          "streetAddress": "相生町2丁目31 相生町中央ビル 地下1階",
           "addressCountry": "JP"
         },
         "geo": {
@@ -213,21 +213,28 @@
             "dayOfWeek": ["Monday", "Wednesday", "Friday"],
             "opens": "11:30",
             "closes": "14:30",
-            "description": "ランチ営業（祝日除く）"
+            "description": "ランチ営業"
           },
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Friday"],
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"],
             "opens": "17:00",
             "closes": "23:00",
-            "description": "平日ディナー営業（木曜定休・祝日の場合は営業）"
+            "description": "ディナー営業（月〜木）"
           },
           {
             "@type": "OpeningHoursSpecification",
-            "dayOfWeek": ["Saturday", "Sunday"],
+            "dayOfWeek": ["Friday"],
+            "opens": "17:00",
+            "closes": "24:00",
+            "description": "ディナー営業（金）"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Saturday"],
             "opens": "16:00",
-            "closes": "23:00",
-            "description": "土日祝ディナー営業"
+            "closes": "24:00",
+            "description": "ディナー営業（土）"
           }
         ],
         "amenityFeature": [
@@ -336,10 +343,10 @@
           },
           {
             "@type": "Question",
-            "name": "定休日とランチの営業日を教えてください。",
+            "name": "定休日と営業時間を教えてください。",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "定休日は毎週木曜日（祝日の場合は営業）です。ランチ営業は月曜・水曜・金曜の11:30〜14:30（祝日はランチ休業）にて営業しております。"
+              "text": "定休日は毎週日曜日です。ランチは月・水・金の11:30〜14:30、ディナーは月〜木17:00〜23:00、金17:00〜24:00（0:00）、土16:00〜24:00（0:00）にて営業しております。"
             }
           }
         ]
@@ -358,7 +365,7 @@
     const SITE_CONFIG = {
       phone: "045-900-2990",
       phoneHref: "tel:0459002990",
-      googleMapsUrl: "https://maps.google.com/?q=神奈川県横浜市中区相生町2-31+相生町中央ビルB1+神戸牛焼肉+當麻",
+      googleMapsUrl: "https://maps.google.com/?q=神奈川県横浜市中区相生町2丁目31+相生町中央ビル+地下1階+神戸牛焼肉+當麻",
       urls: {
         // 第1優先：Resty公式予約台帳URL
         resty: {
@@ -635,7 +642,7 @@
             </div>
             <div class="p-3">
               <p class="text-xs font-bold text-gold" data-i18n="gal5Title">行燈が灯る静謐な入口</p>
-              <p class="text-[11px] text-kinari/80 mt-0.5 leading-relaxed" data-i18n="gal5Desc">相生町中央ビルB1。大切なゲストをお迎えするにふさわしい上質な佇まい。</p>
+              <p class="text-[11px] text-kinari/80 mt-0.5 leading-relaxed" data-i18n="gal5Desc">相生町中央ビル地下1階。大切なゲストをお迎えするにふさわしい上質な佇まい。</p>
             </div>
           </div>
 
@@ -797,7 +804,7 @@
       <div id="panel-lunch" class="menu-panel hidden space-y-3.5">
         <div class="rounded-xl bg-gold/10 border border-gold/35 px-4 py-2.5 text-xs text-kinari flex items-center gap-2.5">
           <span class="text-gold font-bold shrink-0">LUNCH TIME</span>
-          <span data-i18n="lunchHoursNote">月曜・水曜・金曜 11:30〜14:30（祝日ランチ休業）</span>
+          <span data-i18n="lunchHoursNote">月曜・水曜・金曜 11:30〜14:30</span>
         </div>
 
         <article class="card-washi rounded-2xl overflow-hidden">
@@ -1020,8 +1027,8 @@
             <thead>
               <tr class="bg-white/[0.04] border-b gold-border text-[11px] text-gold">
                 <th class="py-3 px-3 font-mincho" data-i18n="thRoom">客席（全10室）</th>
-                <th class="py-3 px-2 font-mincho" data-i18n="thLunch">ランチ<br><span class="text-[9px] font-sans text-kinari/70">11:30〜14:30</span></th>
-                <th class="py-3 px-2 font-mincho" data-i18n="thDinner">ディナー<br><span class="text-[9px] font-sans text-kinari/70">平日17:00〜 / 土日祝16:00〜</span></th>
+                <th class="py-3 px-2 font-mincho" data-i18n="thLunch">ランチ<br><span class="text-[9px] font-sans text-kinari/70">月水金 11:30–14:30</span></th>
+                <th class="py-3 px-2 font-mincho" data-i18n="thDinner">ディナー<br><span class="text-[9px] font-sans text-kinari/70">月–金 17:00〜 / 土 16:00〜</span></th>
               </tr>
             </thead>
             <tbody class="divide-y divide-white/10">
@@ -1171,7 +1178,7 @@
           <dl class="space-y-2.5">
             <div class="flex gap-3">
               <dt class="w-20 shrink-0 text-gold font-medium" data-i18n="lblAddress">住所</dt>
-              <dd class="text-kinari" data-i18n="valAddress">〒231-0012 神奈川県横浜市中区相生町2-31 相生町中央ビルB1</dd>
+              <dd class="text-kinari" data-i18n="valAddress">〒231-0012 神奈川県横浜市中区相生町2丁目31 相生町中央ビル 地下1階</dd>
             </div>
             <div class="flex gap-3">
               <dt class="w-20 shrink-0 text-gold font-medium" data-i18n="lblTel">電話番号</dt>
@@ -1180,14 +1187,16 @@
             <div class="flex gap-3">
               <dt class="w-20 shrink-0 text-gold font-medium" data-i18n="lblHours">営業時間</dt>
               <dd class="text-kinari space-y-1" data-i18n="valHours">
-                <span class="block">【ランチ】月・水・金 11:30〜14:30（※祝日休）</span>
-                <span class="block">【ディナー】平日 17:00〜 / 土日祝 16:00〜</span>
+                <span class="block">月・水：11:30–14:30 / 17:00–23:00</span>
+                <span class="block">火・木：17:00–23:00</span>
+                <span class="block">金：11:30–14:30 / 17:00–24:00（0:00）</span>
+                <span class="block">土：16:00–24:00（0:00）</span>
               </dd>
             </div>
             <div class="flex gap-3">
               <dt class="w-20 shrink-0 text-gold font-medium" data-i18n="lblClosed">定休日</dt>
               <dd class="text-kinari" data-i18n="valClosed">
-                毎週木曜日（※祝日の場合は営業いたします）
+                日曜日
               </dd>
             </div>
           </dl>
@@ -1245,7 +1254,7 @@
         gal4Desc: "足を伸ばせる和の個室。紙巻・加熱式たばこ喫煙可で愛煙家様とのご会食にも重宝。",
         galScene5Tag: "関内の隠れ家アプローチ",
         gal5Title: "行燈が灯る静謐な入口",
-        gal5Desc: "相生町中央ビルB1。大切なゲストをお迎えするにふさわしい上質な佇まい。",
+        gal5Desc: "相生町中央ビル地下1階。大切なゲストをお迎えするにふさわしい上質な佇まい。",
         galScene6Tag: "全10室のプライベート空間",
         gal6Title: "都会の喧騒を忘れる焼肉時間",
         gal6Desc: "デートからご接待・ご家族のお祝いまで、シーンに合わせてお席をご用意。",
@@ -1293,7 +1302,7 @@
         annivDesc: "お誕生日や結婚記念日、歓送迎会などの主役を驚かせる「川岸牧場 神戸ビーフ特製肉ケーキ」や、お好きなメッセージを添えた記念日デザートプレートをご用意いたします。全席個室のプライベート空間で記憶に残るひとときをお手伝いいたします。",
         annivNote: "※WEB予約時のご要望欄、またはお電話にてお気軽にご相談ください。",
         annivCta: "記念日・コースをWEB予約する",
-        lunchHoursNote: "月曜・水曜・金曜 11:30〜14:30（祝日ランチ休業）",
+        lunchHoursNote: "月曜・水曜・金曜 11:30–14:30",
         ramenRedTag: "赤 / AKA",
         ramenRedCatch: "本気の刺激か。",
         ramenRedDesc: "突き抜ける旨辛、熱狂の担々。神戸牛のコクと鮮烈な辛味が融合。",
@@ -1370,19 +1379,19 @@
             a: "ディナータイムの「テーブル完全個室（3席）」に限り、ペットと一緒にご入店・お食事いただけます。部屋数に限りがございますので事前予約をおすすめいたします。"
           },
           {
-            q: "定休日とランチの営業日を教えてください。",
-            a: "定休日は毎週木曜日（祝日の場合は営業）です。ランチ営業は月曜・水曜・金曜の11:30〜14:30（祝日はランチ休業）にて営業しております。"
+            q: "定休日と営業時間を教えてください。",
+            a: "定休日は毎週日曜日です。ランチは月・水・金の11:30–14:30、ディナーは月〜木17:00–23:00、金17:00–24:00（0:00）、土16:00–24:00（0:00）にて営業しております。"
           }
         ],
         accessHeading: "公式SNS・店舗情報",
         snsLine: "公式LINE",
         lblAddress: "住所",
-        valAddress: "〒231-0012 神奈川県横浜市中区相生町2-31 相生町中央ビルB1",
+        valAddress: "〒231-0012 神奈川県横浜市中区相生町2丁目31 相生町中央ビル 地下1階",
         lblTel: "電話番号",
         lblHours: "営業時間",
-        valHours: "【ランチ】月・水・金 11:30〜14:30（※祝日休）\n【ディナー】平日 17:00〜 / 土日祝 16:00〜",
+        valHours: "月・水：11:30–14:30 / 17:00–23:00\n火・木：17:00–23:00\n金：11:30–14:30 / 17:00–24:00（0:00）\n土：16:00–24:00（0:00）",
         lblClosed: "定休日",
-        valClosed: "毎週木曜日（※祝日の場合は営業いたします）",
+        valClosed: "日曜日",
         bottomCta: "空席確認・WEB予約（即時予約）"
       },
 
@@ -1459,7 +1468,7 @@
         annivDesc: "Celebrate birthdays, anniversaries, and milestones with our signature Kawagishi Farm Kobe Beef Meat Cake or a personalized message dessert plate in the privacy of your own room.",
         annivNote: "*Please request in the reservation notes or contact us by phone in advance.",
         annivCta: "Book Anniversary / Course Online",
-        lunchHoursNote: "Mon, Wed & Fri 11:30–14:30 (Closed on Public Holidays)",
+        lunchHoursNote: "Mon, Wed & Fri 11:30–14:30",
         ramenRedTag: "RED / AKA",
         ramenRedCatch: "Bold Spicy Thrill.",
         ramenRedDesc: "Penetrating umami-rich chili & tantan broth infused with Kobe Beef richness.",
@@ -1536,8 +1545,8 @@
             a: "Yes, pets are welcome exclusively in our 'Fully Private Table Rooms (3 rooms)' during dinner hours. Advance reservation is recommended."
           },
           {
-            q: "When are you closed and what are your lunch days?",
-            a: "We are closed on Thursdays (open on public holidays). Lunch is served on Mon, Wed & Fri from 11:30 to 14:30 (closed on public holidays)."
+            q: "When are you closed and what are your hours?",
+            a: "We are closed on Sundays. Lunch: Mon, Wed & Fri 11:30–14:30. Dinner: Mon–Thu 17:00–23:00, Fri 17:00–24:00 (0:00), Sat 16:00–24:00 (0:00)."
           }
         ],
         accessHeading: "Social Media & Access",
@@ -1546,9 +1555,9 @@
         valAddress: "B1F Aioicho Chuo Bldg., 2-31 Aioicho, Naka-ku, Yokohama, Kanagawa 231-0012",
         lblTel: "Phone",
         lblHours: "Hours",
-        valHours: "[Lunch] Mon, Wed, Fri 11:30–14:30 (Closed Holidays)\n[Dinner] Weekdays 17:00– / Sat, Sun & Holidays 16:00–",
+        valHours: "Mon & Wed: 11:30–14:30 / 17:00–23:00\nTue & Thu: 17:00–23:00\nFri: 11:30–14:30 / 17:00–24:00 (0:00)\nSat: 16:00–24:00 (0:00)",
         lblClosed: "Closed",
-        valClosed: "Thursdays (Open on Public Holidays)",
+        valClosed: "Sundays",
         bottomCta: "Check Availability & Book Now"
       },
 
@@ -1577,7 +1586,7 @@
         gal4Desc: "舒適伸展雙腿的和風包廂，紙菸與加熱菸皆可。",
         galScene5Tag: "關內隱密質感入口",
         gal5Title: "和風行燈點亮的靜謐階梯",
-        gal5Desc: "相生町中央大樓B1，迎接重要賓客的高雅門面。",
+        gal5Desc: "相生町中央大樓地下1樓，迎接重要賓客的高雅門面。",
         galScene6Tag: "全10室私密包廂空間",
         gal6Title: "遠離都市喧囂的頂級燒肉時光",
         gal6Desc: "從約會、商務接待到家庭慶祝，依不同場合為您安排最合適的席位。",
@@ -1625,7 +1634,7 @@
         annivDesc: "為生日、結婚紀念日或歡送會的主角準備令人驚豔的「川岸牧場神戶牛特製肉蛋糕」或客製化祝福甜點盤，於全室個室的私密空間中創造難忘回憶。",
         annivNote: "※請於線上預約備註欄填寫，或來電洽詢。",
         annivCta: "線上預約紀念日・套餐",
-        lunchHoursNote: "週一・週三・週五 11:30〜14:30（國定假日午間公休）",
+        lunchHoursNote: "週一・週三・週五 11:30–14:30",
         ramenRedTag: "紅 / AKA",
         ramenRedCatch: "極致的刺激。",
         ramenRedDesc: "直擊味蕾的香辣擔擔風味，融合神戶牛醇厚高湯。",
@@ -1702,19 +1711,19 @@
             a: "晚間時段的「桌席完全個室（3室）」可攜帶寵物同行用餐，因席次有限建議提前預約。"
           },
           {
-            q: "請問公休日與午餐營業日？",
-            a: "每週四公休（遇國定假日照常營業）。午餐僅於週一・週三・週五 11:30〜14:30 供應（國定假日午間公休）。"
+            q: "請問公休日與營業時間？",
+            a: "每週日公休。午餐為週一・三・五 11:30–14:30；晚餐為週一至四 17:00–23:00、週五 17:00–24:00（0:00）、週六 16:00–24:00（0:00）。"
           }
         ],
         accessHeading: "官方社群・店鋪資訊",
         snsLine: "官方 LINE",
         lblAddress: "地址",
-        valAddress: "〒231-0012 神奈川縣橫濱市中區相生町2-31 相生町中央大樓B1",
+        valAddress: "〒231-0012 神奈川縣橫濱市中區相生町2丁目31 相生町中央大樓 地下1樓",
         lblTel: "電話",
         lblHours: "營業時間",
-        valHours: "【午餐】週一・三・五 11:30〜14:30（※國定假日休）\n【晚餐】平日 17:00〜 / 週六日及國定假日 16:00〜",
+        valHours: "週一・週三：11:30–14:30 / 17:00–23:00\n週二・週四：17:00–23:00\n週五：11:30–14:30 / 17:00–24:00（0:00）\n週六：16:00–24:00（0:00）",
         lblClosed: "公休日",
-        valClosed: "每週四（※遇國定假日照常營業）",
+        valClosed: "星期日",
         bottomCta: "查詢空位・立即線上預約"
       },
 
@@ -1743,7 +1752,7 @@
         gal4Desc: "다리를 뻗을 수 있는 일본식 룸. 연초·전자담배 가능으로 애연가와의 회식에도 적합합니다.",
         galScene5Tag: "칸나이의 프라이빗 입구",
         gal5Title: "일본 전통 등불이 밝히는 입구",
-        gal5Desc: "아이오이초 중앙빌딩 B1, 소중한 손님을 맞이하기에 손색없는 품격 있는 입구.",
+        gal5Desc: "아이오이초 중앙빌딩 지하 1층, 소중한 손님을 맞이하기에 손색없는 품격 있는 입구.",
         galScene6Tag: "총 10실의 프라이빗 다이닝",
         gal6Title: "도심의 번잡함을 잊는 야키니쿠 시간",
         gal6Desc: "데이트부터 비즈니스 접대, 가족 축하 모임까지 목적에 맞는 좌석을 준비해 드립니다.",
@@ -1791,7 +1800,7 @@
         annivDesc: "생일이나 결혼기념일, 환송영회의 주인공을 위한 '카와기시 목장 고베규 특제 고기 케이크'와 맞춤 메시지 디저트 플레이트를 준비해 드립니다. 프라이빗 룸에서 잊지 못할 순간을 만들어 보세요.",
         annivNote: "※온라인 예약 요청사항란 또는 전화로 편하게 문의해 주세요.",
         annivCta: "기념일·코스 온라인 예약하기",
-        lunchHoursNote: "월요일·수요일·금요일 11:30〜14:30 (공휴일 런치 휴무)",
+        lunchHoursNote: "월요일·수요일·금요일 11:30–14:30",
         ramenRedTag: "레드 / AKA",
         ramenRedCatch: "본격적인 자극인가.",
         ramenRedDesc: "깊은 감칠맛과 강렬한 매운맛의 탄탄멘. 고베규 육수의 진한 풍미.",
@@ -1868,19 +1877,19 @@
             a: "디너 타임의 '테이블 완전 개실(3실)'에 한해 반려동물 동반 입장이 가능합니다. 객실 수가 한정되어 있으므로 사전 예약을 권장합니다."
           },
           {
-            q: "정기 휴무일과 런치 영업일을 알려주세요.",
-            a: "정기 휴무일은 매주 목요일(공휴일은 정상 영업)입니다. 런치는 월·수·금요일 11:30〜14:30 운영합니다(공휴일 런치 휴무)."
+            q: "정기 휴무일과 영업시간을 알려주세요.",
+            a: "정기 휴무일은 매주 일요일입니다. 런치는 월·수·금 11:30–14:30, 디너는 월~목 17:00–23:00, 금 17:00–24:00(0:00), 토 16:00–24:00(0:00) 운영합니다."
           }
         ],
         accessHeading: "공식 SNS 및 매장 정보",
         snsLine: "공식 LINE",
         lblAddress: "주소",
-        valAddress: "〒231-0012 가나가와현 요코하마시 나카구 아이오이초 2-31 아이오이초 중앙빌딩 B1",
+        valAddress: "〒231-0012 가나가와현 요코하마시 나카구 아이오이초 2-31 아이오이초 중앙빌딩 지하 1층",
         lblTel: "전화번호",
         lblHours: "영업시간",
-        valHours: "[런치] 월·수·금 11:30〜14:30 (※공휴일 휴무)\n[디너] 평일 17:00〜 / 주말·공휴일 16:00〜",
+        valHours: "월·수: 11:30–14:30 / 17:00–23:00\n화·목: 17:00–23:00\n금: 11:30–14:30 / 17:00–24:00(0:00)\n토: 16:00–24:00(0:00)",
         lblClosed: "정기휴무",
-        valClosed: "매주 목요일 (※공휴일인 경우 정상 영업)",
+        valClosed: "일요일",
         bottomCta: "빈자리 확인 및 즉시 온라인 예약"
       }
     };
