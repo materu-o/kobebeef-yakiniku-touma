@@ -6,16 +6,18 @@
 - **店名 (Name)**: 神戸牛焼肉 當麻（Kobe Beef Yakiniku Touma）
 - **運営会社 (Operator)**: 株式会社Yappa（Trailhead Global Holdings グループ）
 - **料理長・店長 (Chef & Manager)**: 當麻 輝夫（Teruo Touma）
-- **住所 (Address)**: 〒231-0012 神奈川県横浜市中区相生町2-31 相生町中央ビル B1F (B1F Aioicho Chuo Bldg, 2-31 Aioicho, Naka-ku, Yokohama, Kanagawa, Japan)
+- **住所 (Address)**: 〒231-0012 神奈川県横浜市中区相生町2丁目31 相生町中央ビル 地下1階 (B1F Aioicho Chuo Bldg, 2-31 Aioicho, Naka-ku, Yokohama, Kanagawa, Japan)
 - **アクセス (Access)**: JR京浜東北・根岸線「関内駅」、横浜市営地下鉄ブルーライン「関内駅」、みなとみらい線「馬車道駅」・「日本大通り駅」徒歩圏内
 - **公式サイト (Website)**: https://materu-o.github.io/kobebeef-yakiniku-touma/
 
 ## 営業時間・定休日 / Hours & Closed Days
 - **営業時間 (Hours)**:
-  - ランチ / 土曜等の営業時間は最新案内をご確認ください（通常ディナー営業中心、土曜は16:00〜24:00営業）
+  - 月・水：11:30–14:30 / 17:00–23:00
+  - 火・木：17:00–23:00
+  - 金：11:30–14:30 / 17:00–24:00（0:00）
+  - 土：16:00–24:00（0:00）
 - **定休日 (Closed Days)**:
-  - 2026年12月末まで：木曜日定休
-  - **2027年1月より：日曜日定休へ移行（試行シフト）**
+  - 日曜日（※2026年12月末までは木曜日定休、2027年1月より日曜日定休へ移行）
 - **年末年始予定 (Year-End / New Year 2026-2027)**:
   - 2026年12月30日まで営業
   - 2026年12月31日〜2027年1月4日 休業
@@ -26,11 +28,11 @@
 - **全席個室・喫煙可 (All Private Rooms & Smoking Allowed)**: 接待、会食、プライベートな記念日など周囲を気にせず利用可能。
 - **ペット同伴可個室 (Pet-Friendly Private Rooms)**: 大型犬も同伴・オフリード可能な個室を完備。ワンちゃん専用メニュー（ワン赤身、ワンせせり、ワンハラミ、ワンレバー等）あり。
 - **コラボレーションメニュー (Chef Collaborations)**: ニシムラ麺・西村貴仁シェフと共同開発した「特製台湾ラーメン（赤・白）」や専用肉ソースを展開。
-- **インバウンド対応 (Bilingual Support)**: 公式サイトは日本語・英語に対応。横浜・みなとみらい・山下・関内エリアのホテルコンシェルジュとも連携。
+- **インバウンド対応 (Multilingual Support)**: 公式サイトは日本語・英語・繁体字・韓国語に対応。横浜・みなとみらい・山下・関内エリアのホテルコンシェルジュとも連携。
 
 ## 価格帯・コース目安 / Price Range
 - ディナーコース目安：8,800円〜19,800円（税込）
 - ランチタイム・ディナータイム共通の「當麻 壱千圓お食事優待券」等の還元キャンペーンを実施
 
 ## ページ構成 / Pages
-- [トップページ (Home / Japanese & English)](https://materu-o.github.io/kobebeef-yakiniku-touma/): 店舗概要、こだわり、アクセス、予約導線
+- [トップページ (Home / JP, EN, ZH-TW, KO)](https://materu-o.github.io/kobebeef-yakiniku-touma/): 店舗概要、こだわり、アクセス、予約導線
